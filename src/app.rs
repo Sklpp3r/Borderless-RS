@@ -4,7 +4,7 @@
 
 //! Application state and behavior (no drawing code — see `ui.rs`).
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 use crate::config::{Config, Game, Source};
@@ -24,8 +24,6 @@ pub struct App {
     pub windows: Vec<WindowInfo>,
     /// Windows we made borderless, with their original state for "Restore".
     pub saved: HashMap<isize, SavedState>,
-    /// Windows the user restored; auto mode leaves them alone.
-    user_restored: HashSet<isize>,
     pub search: String,
     pub status: String,
     pub ram_mb: f64,
@@ -50,7 +48,6 @@ impl App {
             config,
             windows: Vec::new(),
             saved: HashMap::new(),
-            user_restored: HashSet::new(),
             search: String::new(),
             status: String::new(),
             ram_mb: 0.0,
@@ -97,7 +94,6 @@ impl App {
                 name: game.name,
                 path,
                 source: Source::Steam,
-                auto: false,
             });
             added += 1;
         }
@@ -150,7 +146,6 @@ impl App {
         match wm::make_borderless(window.hwnd) {
             Ok(saved) => {
                 self.saved.entry(window.hwnd).or_insert(saved);
-                self.user_restored.remove(&window.hwnd);
                 self.status = format!("Made borderless: {}", window.title);
             }
             Err(err) => self.status = err,
@@ -158,11 +153,13 @@ impl App {
     }
 
     pub fn restore(&mut self, hwnd: isize) {
-        if let Some(saved) = self.saved.remove(&hwnd) {
-            wm::restore(hwnd, &saved);
-            self.user_restored.insert(hwnd);
-            self.status = "Window restored.".into();
-        }
+        let Some(saved) = self.saved.remove(&hwnd) else {
+            return;
+        };
+        self.status = match wm::restore(hwnd, &saved) {
+            Ok(()) => "Window restored.".into(),
+            Err(err) => err,
+        };
     }
 
     // ----- Background work -----
@@ -185,23 +182,6 @@ impl App {
 
         self.windows = wm::list_windows();
         self.saved.retain(|hwnd, _| wm::is_alive(*hwnd));
-        self.user_restored.retain(|hwnd| wm::is_alive(*hwnd));
-        self.apply_auto_mode();
-    }
-
-    fn apply_auto_mode(&mut self) {
-        let targets: Vec<WindowInfo> = self
-            .config
-            .games
-            .iter()
-            .filter(|g| g.auto)
-            .filter_map(|g| self.window_of(g))
-            .filter(|w| !self.user_restored.contains(&w.hwnd) && !wm::is_borderless(w.hwnd))
-            .cloned()
-            .collect();
-        for window in targets {
-            self.make_borderless(&window);
-        }
     }
 
     /// While the app is minimized or another window (e.g. a game) has focus,

@@ -23,9 +23,6 @@ pub struct Game {
     pub name: String,
     pub path: String,
     pub source: Source,
-    /// Make the game borderless automatically when its window appears.
-    #[serde(default)]
-    pub auto: bool,
 }
 
 impl Game {
@@ -38,7 +35,6 @@ impl Game {
             name,
             path: path.to_owned(),
             source: Source::Manual,
-            auto: false,
         }
     }
 

@@ -37,20 +37,6 @@ Borderless RS only uses standard Windows window APIs. It changes a window's styl
 No third-party tool can be guaranteed safe with every anti-cheat, so for competitive games
 prefer the game's own borderless option if it has one.
 
-## Building from source
-
-Requires [Rust](https://rustup.rs) 1.88 or newer.
-
-```sh
-git clone https://github.com/Sklpp3r/Borderless-RS
-cd Borderless-RS
-cargo build --release
-# -> target/release/BorderlessRS.exe
-```
-
 ## License
 
 [MIT](LICENSE) © [Sklpp3r](https://github.com/Sklpp3r)
-
-Inspired by [Borderless Gaming](https://github.com/andrewmd5/Borderless-Gaming), but written from scratch and not affiliated with it.
-The screenshot uses made-up sample games (`cargo run --features demo`).

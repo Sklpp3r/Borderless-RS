@@ -135,12 +135,11 @@ impl App {
         }
 
         let search = self.search.to_lowercase();
-        let mut settings_changed = false;
 
         egui::ScrollArea::vertical()
             .id_salt("games")
             .show(ui, |ui| {
-                for (index, game) in self.config.games.iter_mut().enumerate() {
+                for (index, game) in self.config.games.iter().enumerate() {
                     if !search.is_empty() && !game.name.to_lowercase().contains(&search) {
                         continue;
                     }
@@ -168,13 +167,6 @@ impl App {
                                 {
                                     actions.push(Action::Remove(index));
                                 }
-                                settings_changed |= ui
-                                    .checkbox(&mut game.auto, "Auto")
-                                    .on_hover_text(
-                                        "Make borderless automatically when the game starts",
-                                    )
-                                    .changed();
-
                                 match window {
                                     Some(w) if is_borderless => {
                                         if ui.button("Restore").clicked() {
@@ -196,10 +188,6 @@ impl App {
                     });
                 }
             });
-
-        if settings_changed {
-            self.config.save();
-        }
     }
 }
 

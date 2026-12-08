@@ -18,18 +18,18 @@ pub struct DemoData {
 
 const STEAM_LIBRARY: &str = "D:\\SteamLibrary\\steamapps\\common";
 
-/// (name, source, auto, running, already borderless)
-const GAMES: &[(&str, Source, bool, bool, bool)] = &[
-    ("Ashen Frontier", Source::Steam, false, false, false),
-    ("Crimson Harbor", Source::Steam, true, true, true),
-    ("Echoes of Valor", Source::Steam, false, false, false),
-    ("Frostbound", Source::Steam, false, false, false),
-    ("Iron Tide", Source::Manual, false, false, false),
-    ("Last Signal", Source::Steam, true, false, false),
-    ("Neon Drift", Source::Steam, false, true, false),
-    ("Starfall Odyssey", Source::Steam, false, false, false),
-    ("Sunken Kingdom", Source::Manual, false, false, false),
-    ("Wildroot", Source::Steam, false, false, false),
+/// (name, source, running, already borderless)
+const GAMES: &[(&str, Source, bool, bool)] = &[
+    ("Ashen Frontier", Source::Steam, false, false),
+    ("Crimson Harbor", Source::Steam, true, true),
+    ("Echoes of Valor", Source::Steam, false, false),
+    ("Frostbound", Source::Steam, false, false),
+    ("Iron Tide", Source::Manual, false, false),
+    ("Last Signal", Source::Steam, false, false),
+    ("Neon Drift", Source::Steam, true, false),
+    ("Starfall Odyssey", Source::Steam, false, false),
+    ("Sunken Kingdom", Source::Manual, false, false),
+    ("Wildroot", Source::Steam, false, false),
 ];
 
 pub fn sample() -> DemoData {
@@ -40,7 +40,7 @@ pub fn sample() -> DemoData {
     let mut windows = Vec::new();
     let mut borderless = Vec::new();
 
-    for (index, &(name, source, auto, running, is_borderless)) in GAMES.iter().enumerate() {
+    for (index, &(name, source, running, is_borderless)) in GAMES.iter().enumerate() {
         let folder = name.replace(' ', "");
         let path = match source {
             Source::Steam => format!("{STEAM_LIBRARY}\\{name}"),
@@ -66,7 +66,6 @@ pub fn sample() -> DemoData {
             name: name.to_owned(),
             path,
             source,
-            auto,
         });
     }
 
