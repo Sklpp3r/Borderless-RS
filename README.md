@@ -18,11 +18,9 @@ All versions are on the [Releases](https://github.com/Sklpp3r/Borderless-RS/rele
 
 1. Set the game to **Windowed** mode in its own graphics settings.
 2. Start the game.
-3. In Borderless RS, click **Make Borderless** next to it (a green dot means it is running).
+3. In Borderless RS, click **Make Borderless**.
 
 If the game runs as administrator, run Borderless RS as administrator too.
-
-Settings are stored in `%APPDATA%\BorderlessRS\config.json`.
 
 ## How it works
 
