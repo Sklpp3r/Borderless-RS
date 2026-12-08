@@ -6,10 +6,10 @@ A lightweight Windows tool that makes windowed games borderless fullscreen with 
 
 ## Download
 
-**[⬇ Download BorderlessRS.exe](https://github.com/Sklpp3r/borderless-rs/releases/latest/download/BorderlessRS.exe)**
+**[⬇ Download BorderlessRS.exe](https://github.com/Sklpp3r/Borderless-RS/releases/latest/download/BorderlessRS.exe)**
 
 A single portable `.exe` with no installer. Download it and run it.
-All versions are on the [Releases](https://github.com/Sklpp3r/borderless-rs/releases) page.
+All versions are on the [Releases](https://github.com/Sklpp3r/Borderless-RS/releases) page.
 
 > Windows SmartScreen may warn about an unknown publisher because the exe is not code-signed.
 > Click **More info → Run anyway**.
@@ -42,8 +42,8 @@ prefer the game's own borderless option if it has one.
 Requires [Rust](https://rustup.rs) 1.88 or newer.
 
 ```sh
-git clone https://github.com/Sklpp3r/borderless-rs
-cd borderless-rs
+git clone https://github.com/Sklpp3r/Borderless-RS
+cd Borderless-RS
 cargo build --release
 # -> target/release/BorderlessRS.exe
 ```
