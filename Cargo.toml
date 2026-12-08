@@ -1,0 +1,42 @@
+[package]
+name = "borderless-rs"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Lightweight tool to make windowed games borderless fullscreen on Windows"
+authors = ["Sklpp3r (https://github.com/Sklpp3r)"]
+license = "MIT"
+repository = "https://github.com/Sklpp3r/borderless-rs"
+readme = "README.md"
+keywords = ["borderless", "fullscreen", "gaming", "windows", "steam"]
+categories = ["games", "gui"]
+
+[[bin]]
+name = "BorderlessRS"
+path = "src/main.rs"
+
+[features]
+# Starts with sample games instead of your own, for screenshots. Never saves settings.
+demo = []
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow"] }
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+winreg = "0.56"
+windows-sys = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

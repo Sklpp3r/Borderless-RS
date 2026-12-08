@@ -1,0 +1,36 @@
+name: Release
+
+# Push a version tag (e.g. `git tag v1.0.0 && git push origin v1.0.0`)
+# to build BorderlessRS.exe and publish it on the Releases page.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Package
+        shell: pwsh
+        run: |
+          Copy-Item target/release/BorderlessRS.exe BorderlessRS.exe
+          $hash = (Get-FileHash BorderlessRS.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  BorderlessRS.exe" | Out-File -Encoding ascii BorderlessRS.exe.sha256
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            BorderlessRS.exe
+            BorderlessRS.exe.sha256
+          generate_release_notes: true
