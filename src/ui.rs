@@ -136,10 +136,20 @@ impl App {
 
         let search = self.search.to_lowercase();
 
+        // Borderless games first, then running ones, then the rest (each group by name).
+        let rank = |index: usize| match windows[index].as_ref() {
+            Some(w) if self.saved.contains_key(&w.hwnd) => 0,
+            Some(_) => 1,
+            None => 2,
+        };
+        let mut order: Vec<usize> = (0..self.config.games.len()).collect();
+        order.sort_by_key(|&i| rank(i)); // stable: keeps name order inside each group
+
         egui::ScrollArea::vertical()
             .id_salt("games")
             .show(ui, |ui| {
-                for (index, game) in self.config.games.iter().enumerate() {
+                for index in order {
+                    let game = &self.config.games[index];
                     if !search.is_empty() && !game.name.to_lowercase().contains(&search) {
                         continue;
                     }
@@ -169,7 +179,15 @@ impl App {
                                 }
                                 match window {
                                     Some(w) if is_borderless => {
-                                        if ui.button("Restore").clicked() {
+                                        let restore = egui::Button::new(
+                                            RichText::new("Restore").color(Color32::BLACK),
+                                        )
+                                        .fill(RUNNING);
+                                        if ui
+                                            .add(restore)
+                                            .on_hover_text("Borderless is on")
+                                            .clicked()
+                                        {
                                             actions.push(Action::Restore(w.hwnd));
                                         }
                                     }

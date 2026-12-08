@@ -6,7 +6,7 @@ A lightweight Windows tool that makes windowed games borderless fullscreen with 
 
 ## Download
 
-[![Download BorderlessRS for Windows x64](https://img.shields.io/badge/Download-Windows%20x64%20.exe-2ea44f?style=for-the-badge)](https://github.com/Sklpp3r/Borderless-RS/releases/latest/download/BorderlessRS-x64.exe)
+[![Download BorderlessRS.exe](https://img.shields.io/badge/Download-.exe-2ea44f?style=for-the-badge)](https://github.com/Sklpp3r/Borderless-RS/releases/latest/download/BorderlessRS.exe)
 
 A single portable `.exe` with no installer. Download it and run it.
 All versions are on the [Releases](https://github.com/Sklpp3r/Borderless-RS/releases) page.
